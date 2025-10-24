@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Nav from "../components/Nav";
+import { SessionProvider } from "next-auth/react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,8 +29,10 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Nav />
-        <div className="mx-auto w-full max-w-5xl px-4 py-8">{children}</div>
+        <SessionProvider>
+          <Nav />
+          <div className="mx-auto w-full max-w-5xl px-4 py-8">{children}</div>
+        </SessionProvider>
       </body>
     </html>
   );
